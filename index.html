@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Тематическая интерактивная карта Бакалинского района Республики Башкортостан"><title>Бакалинский район · Геопортал</title><link rel="stylesheet" href="vendor/ol.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="map" aria-label="Интерактивная карта Бакалинского района"></div>
+<header class="header">
+ <div class="brand"><div class="brand-mark" aria-hidden="true"><span class="globe-mark"></span></div><div><h1>Бакалинский район</h1><p>Геоинформационный портал · Республика Башкортостан</p></div></div>
+ <nav aria-label="Навигация"><button class="nav active" id="navMap">Карта</button><button class="nav" id="navInfo">Информация</button><button class="nav" id="navAbout">О проекте</button></nav>
+</header>
+<div class="map-tools">
+ <div class="tool-group"><button id="zoomIn" title="Приблизить" aria-label="Приблизить">+</button><button id="zoomOut" title="Отдалить" aria-label="Отдалить">−</button></div>
+ <div class="tool-group"><button id="home" title="К району" aria-label="К району">⌂</button><button id="fitLayer" title="К активному слою" aria-label="К активному слою">⌖</button><button id="fullscreen" title="Полноэкранный режим" aria-label="Полноэкранный режим">⛶</button></div>
+</div>
+<aside class="right-panel">
+ <div class="panel-top"><div><p class="eyebrow">КАРТА РАЙОНА</p><h2>Настройки карты</h2></div><button id="collapse" class="icon-button" aria-label="Свернуть настройки" title="Свернуть настройки">−</button></div>
+ <div id="panelBody">
+  <div class="setting"><label for="basemap">Подложка</label><select id="basemap"><option value="osm">OpenStreetMap</option><option value="sat">Спутник Esri</option><option value="none">Без подложки</option></select></div>
+  <div class="setting"><div class="section-title">Растровые слои</div><label class="range-label" for="rasterOpacity">Прозрачность <output id="outRasterOpacity">90%</output></label><input id="rasterOpacity" type="range" min="0" max="100" value="90"><label class="range-label" for="brightness">Яркость <output id="outBrightness">100%</output></label><input id="brightness" type="range" min="20" max="200" value="100"><label class="range-label" for="contrast">Контрастность <output id="outContrast">100%</output></label><input id="contrast" type="range" min="20" max="200" value="100"></div>
+  <div class="setting"><div class="section-title">Векторные слои</div><label class="range-label" for="vectorOpacity">Заливка <output id="outVectorOpacity">60%</output></label><input id="vectorOpacity" type="range" min="0" max="100" value="60"><label class="range-label" for="outlineWidth">Толщина контура <output id="outOutlineWidth">2 px</output></label><input id="outlineWidth" type="range" min="1" max="8" value="2"><div class="color-row"><label for="polygonColor">Полигоны</label><input type="color" id="polygonColor" value="#eb8427"></div><div class="color-row"><label for="strokeColor">Граница района</label><input type="color" id="strokeColor" value="#dc6a13"></div></div>
+  <div class="setting last"><label class="check"><input id="grid" type="checkbox"> Сетка координат</label><button class="reset" id="reset">Сбросить настройки</button></div>
+ </div>
+</aside>
+<section class="legend" id="legend"><div class="legend-head"><h2>Легенда</h2><button class="icon-button" id="legendToggle" aria-label="Свернуть легенду">−</button></div><div id="legendBody"></div></section>
+<div class="location-status"><span class="status-point"></span><span id="coords">55.15° с. ш. · 53.88° в. д.</span><span class="status-separator"></span><span id="zoomValue">Масштаб</span></div>
+<div class="layer-dock" aria-label="Управление слоями">
+ <div class="dock-group"><div class="group-title"><span class="group-dot raster-dot"></span>Растры</div><div class="pills" id="rasterButtons"></div></div>
+ <div class="dock-group vector"><div class="group-title"><span class="group-dot vector-dot"></span>Векторы</div><div class="pills" id="vectorButtons"></div></div>
+ <button class="clear" id="clearVectors" title="Выключить все векторные слои">Очистить</button>
+</div>
+<div id="notice" role="status" hidden></div>
+<div id="popup" class="feature-popup" hidden><button id="closePopup" class="icon-button" aria-label="Закрыть">×</button><div id="popupBody"></div></div>
+<div id="dialogBackdrop" class="backdrop" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><button class="dialog-close icon-button" id="closeDialog" aria-label="Закрыть окно">×</button><div id="dialogBody"></div></section></div>
+<div id="loading" class="loading">Загрузка геоданных…</div>
+<script src="vendor/ol.js"></script><script src="app.js"></script>
+</body></html>
